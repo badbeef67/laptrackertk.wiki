@@ -76,7 +76,7 @@ init.lua:
 `
 
 sendid.lua:
-`
+
 `    function check_pin(pin)`
         `pinValue = gpio.read(pin);`
         `id = node.chipid()`
@@ -91,7 +91,7 @@ sendid.lua:
     `end;`
     `gpio.mode(3, gpio.INPUT);`
     `check_pin(3);`
-`
+
 Couple of things to note here... These are test scripts, as I'm currently proveing this concept... <you fools!=""> . This init.lua waits 3 seconds, then runs the sendid.lua file. In reality, we want the script to be running way more often than that, as the RC car will be running at 20-30MPH down the track. The GPIO pin will be triggered by a magnetic switch which pulls GPIO to low when the car runs over an embedded magnetic field across the start finish line. <thats the="" idea="" anyway=""> . So 3 seconds is no good in reality, but I strongly suggest leaving the 3 seconds there until you have a good working ESP, calling out to the LapTrackerTK server sitting on the same network, then dial it down from there.. !Update! See [ESP8266 Part2]
 
 Also, the sendid.lua script is sending to a IP Address of 192.168.1.254. I simply setup my LapTrackerTK server on the same network with a static IP of 192.168.1.254. I suppose you could use DNS or something different if you want ~ I simply don't care how you live your life ~.
