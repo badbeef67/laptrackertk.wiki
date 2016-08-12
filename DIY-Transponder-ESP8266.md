@@ -77,8 +77,12 @@ init.lua:
 
 sendid.lua:
 
-`    function check_pin(pin)`
-        `pinValue = gpio.read(pin);`
+`    
+function check_pin(pin)
+`
+`
+        pinValue = gpio.read(pin);
+`
         `id = node.chipid()`
         `if pinValue == 1 then`
             `conn=net.createConnection(net.TCP, 0);`
