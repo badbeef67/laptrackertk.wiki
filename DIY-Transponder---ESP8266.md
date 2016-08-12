@@ -11,7 +11,7 @@ Step 1:
 
 Step 2:
  To program and interact with the ESP8266 you need a USB to Serial adapter. I'm no expert in this department and I wouldn't necessary suggest getting the adapter I did, but it worked anyway after some tinkering... I purchased the CP2102 adapter which came with some header pin cables. Caution: See step 5 before considering this serial adapter! I have no other suggestions on another adapter however...
-CP2102
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/CP2102.png)
 
 Step 3:
  The ESP8266 has a CH_PHD pin that needs input power. Don't ask me why, but it does. I soldered a wire from the power pin to the CH_PHD pin.
@@ -37,7 +37,7 @@ I unpackaged the adapter and plugged it into my windows 7 64bit PC. The PC immed
 I put my Voltmeter across V+ and GND, expecting zero volts as I had not yet made the solder bridge. To my surprise, I received 5volts. After some tinkering, I gave up and pulled the header pin from the V+ and soldered to the 3.3 volt breakout on the board.
 
 Now, armed with 3.3 volts, I attached my ESP8266 to the 3.3volt input power and the GND pin. The ESP lit up and booted, however my PC lost the serial adapter! After a few ties to get the 3.3volt output pin to power the ESP and stay connected to my PC, I gave up... My work around was two AA batteries in series connected to the power and GND pin of the ESP for an external power source. This in the end, worked very well. Go ahead - JUDGE ME - I regret nothing!
-AA
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/AA.png)
 
 Attach the RX, TX , and the GND from the serial adapter to the ESP8266 next. I tried only the RX, TX pins and found that the GND was needed to be attached to the Negative side of the AA batteries to get the ESP to echo my requests. I suspect it needed the same GND for reference voltage or something.
 
