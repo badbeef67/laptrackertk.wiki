@@ -229,7 +229,7 @@ Here is a horrible picture of the other end. The point being gnd goes to ground,
 
 ![TSOP-GPIO](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP.jpg)
 
-![ESP_IR](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP_IR.jpg)
+![ESP_IR](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP_IR.png)
 
 1 1/2. ESP8266 re-program:
 
@@ -262,7 +262,9 @@ check_pin(3);
 `
 
 2.IR LED:
+
 ![IR LED](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/led_ir_1.jpg)
+
  The IR LED is like any light emitting diode, however it emits in the near infra-red spectrum (940nm). Our eyes can't see infra-red light, however our digital cameras somehow magically can. Must be unicorns and rainbows in the cannon factory?
 
 ![Unicorn](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/unicorn.jpg)
