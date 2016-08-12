@@ -1,4 +1,4 @@
-# ## ESP8266
+# ESP8266
 
 ## Part 1
 The ESP8266 is a Wi-Fi enabled microprocessor that can be had for under $10 from major online retailors (think, really big company that ships in two days)... Ebay has them for as low as $3 each. specificly "ESP8266 Serial Esp-01 WIFI Wireless Transceiver Module Send Receive LWIP AP+STA"
