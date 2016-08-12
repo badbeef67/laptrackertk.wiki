@@ -71,13 +71,13 @@ github link here
 
 init.lua:
 
-```
+```lua
     tmr.alarm(0,3000,1,function() dofile('sendid.lua') end)
 ```
 
 sendid.lua:
 
-```
+```lua
 function check_pin(pin)
         pinValue = gpio.read(pin);
         id = node.chipid()
