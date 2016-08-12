@@ -67,12 +67,11 @@ github link here
 !!Update!!- New files are posted for completed transponder, the files below have been renamed with '3SecDelay'. Be careful which ones you use for your initial setup...
 
 init.lua:
-``
+`
     tmr.alarm(0,3000,1,function() dofile('sendid.lua') end) 
-
-``
+`
 sendid.lua:
-``
+`
     function check_pin(pin)
         pinValue = gpio.read(pin);
         id = node.chipid()
@@ -87,7 +86,7 @@ sendid.lua:
     end;
     gpio.mode(3, gpio.INPUT);
     check_pin(3);
-``
+`
 
 Couple of things to note here... These are test scripts, as I'm currently proveing this concept... <you fools!=""> . This init.lua waits 3 seconds, then runs the sendid.lua file. In reality, we want the script to be running way more often than that, as the RC car will be running at 20-30MPH down the track. The GPIO pin will be triggered by a magnetic switch which pulls GPIO to low when the car runs over an embedded magnetic field across the start finish line. <thats the="" idea="" anyway=""> . So 3 seconds is no good in reality, but I strongly suggest leaving the 3 seconds there until you have a good working ESP, calling out to the LapTrackerTK server sitting on the same network, then dial it down from there.. !Update! See [ESP8266 Part2]
 
@@ -109,11 +108,11 @@ We left off with a ESP8266 sending its ChipID every 3 seconds to our server with
 1.Hardware - I went onto that big online retailer that ships in two days and found some Reed Switches, Soldering Board, and some Magnets. 
 
 I tried to get reed switches that were as sensitive as possible. I ended up with: Amico 10 Pcs MKA-10110 10-15AT Magnetic Sensor N/O SPST Contact Reed Switches. These seem to be working well so far.
-Reedsw
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reedswitch.JPG)
 
 The solder board was just something cheap and random that would work. Vktech 5pcs 6x8cm Double-Side Prototype PCB Universal Printed Circuit Board.
-Solder Board
-Solder board and Reed switches
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/board.jpg)
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/board_and_reeds.png)
 
 I needed a good strong magnet to trigger the reed switch. 6 Neodymium Magnets 1 x 1/4 x 1/4 inch Bar N48. These seem to work really well. If we build a raised track we can inlay these into the plywood. I've seen the flexible magnetic strips but I don't know if those will work. Testing needed...
 Neodymium N48 Magnets
