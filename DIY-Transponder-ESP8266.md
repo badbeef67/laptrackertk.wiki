@@ -7,10 +7,12 @@ Anyway, LapTrackerTK isn't much good unless you send data to it somehow. Here be
 
 Step 1:
  Purchase the ESP8266 from online retailers.
+
 ![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP8266.png)
 
 Step 2:
  To program and interact with the ESP8266 you need a USB to Serial adapter. I'm no expert in this department and I wouldn't necessary suggest getting the adapter I did, but it worked anyway after some tinkering... I purchased the CP2102 adapter which came with some header pin cables. Caution: See step 5 before considering this serial adapter! I have no other suggestions on another adapter however...
+
 ![CP2102](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/CP2102.png)
 
 Step 3:
@@ -37,6 +39,7 @@ I unpackaged the adapter and plugged it into my windows 7 64bit PC. The PC immed
 I put my Voltmeter across V+ and GND, expecting zero volts as I had not yet made the solder bridge. To my surprise, I received 5volts. After some tinkering, I gave up and pulled the header pin from the V+ and soldered to the 3.3 volt breakout on the board.
 
 Now, armed with 3.3 volts, I attached my ESP8266 to the 3.3volt input power and the GND pin. The ESP lit up and booted, however my PC lost the serial adapter! After a few ties to get the 3.3volt output pin to power the ESP and stay connected to my PC, I gave up... My work around was two AA batteries in series connected to the power and GND pin of the ESP for an external power source. This in the end, worked very well. Go ahead - JUDGE ME - I regret nothing!
+
 ![AA](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/AA.png)
 
 Attach the RX, TX , and the GND from the serial adapter to the ESP8266 next. I tried only the RX, TX pins and found that the GND was needed to be attached to the Negative side of the AA batteries to get the ESP to echo my requests. I suspect it needed the same GND for reference voltage or something.
@@ -68,12 +71,12 @@ github link here
 
 init.lua:
 
-    `
+`
 tmr.alarm(0,3000,1,function() dofile('sendid.lua') end)
 ` 
 
 sendid.lua:
-``
+`
     function check_pin(pin)
         pinValue = gpio.read(pin);
         id = node.chipid()
@@ -88,7 +91,7 @@ sendid.lua:
     end;
     gpio.mode(3, gpio.INPUT);
     check_pin(3);
-``
+`
 Couple of things to note here... These are test scripts, as I'm currently proveing this concept... <you fools!=""> . This init.lua waits 3 seconds, then runs the sendid.lua file. In reality, we want the script to be running way more often than that, as the RC car will be running at 20-30MPH down the track. The GPIO pin will be triggered by a magnetic switch which pulls GPIO to low when the car runs over an embedded magnetic field across the start finish line. <thats the="" idea="" anyway=""> . So 3 seconds is no good in reality, but I strongly suggest leaving the 3 seconds there until you have a good working ESP, calling out to the LapTrackerTK server sitting on the same network, then dial it down from there.. !Update! See [ESP8266 Part2]
 
 Also, the sendid.lua script is sending to a IP Address of 192.168.1.254. I simply setup my LapTrackerTK server on the same network with a static IP of 192.168.1.254. I suppose you could use DNS or something different if you want ~ I simply don't care how you live your life ~.
@@ -109,16 +112,21 @@ We left off with a ESP8266 sending its ChipID every 3 seconds to our server with
 1.Hardware - I went onto that big online retailer that ships in two days and found some Reed Switches, Soldering Board, and some Magnets. 
 
 I tried to get reed switches that were as sensitive as possible. I ended up with: Amico 10 Pcs MKA-10110 10-15AT Magnetic Sensor N/O SPST Contact Reed Switches. These seem to be working well so far.
+
 ![reed](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reedswitch.jpg)
 
 The solder board was just something cheap and random that would work. Vktech 5pcs 6x8cm Double-Side Prototype PCB Universal Printed Circuit Board.
+
 ![Board](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Board.jpg)
+
 ![board and reads](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/board_and_reeds.png)
 
 I needed a good strong magnet to trigger the reed switch. 6 Neodymium Magnets 1 x 1/4 x 1/4 inch Bar N48. These seem to work really well. If we build a raised track we can inlay these into the plywood. I've seen the flexible magnetic strips but I don't know if those will work. Testing needed...
+
 ![Neodymium N48 Magnets](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/n48mag.png)
 
 1.I broke the PCB board with a utility knife and some pliers. Then carefully bent the reed leads to slip into the holes.
+
 ![ah-snap](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/board_cut.png)
 
 
@@ -127,10 +135,12 @@ I needed a good strong magnet to trigger the reed switch. 6 Neodymium Magnets 1 
 ![soldered](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reed_soldered.png)
 
 3.Connect the other end of the cables to the ESP8266. Any electrical engineers out there, Avert your eyes, I'm not using any 'pull up resisters'. I'm keeping it simple...
+
 ![wiring](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reed_wiring.png)
 
 
 4.Complete!?... Hold you horses there cowboy.
+
 ![complete](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/complete.png)
 
 
