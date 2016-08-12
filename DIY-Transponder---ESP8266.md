@@ -7,7 +7,7 @@ Anyway, LapTrackerTK isn't much good unless you send data to it somehow. Here be
 
 Step 1:
  Purchase the ESP8266 from online retailers.
-![ESP8266](https://github.com/badbeef67/laptrackertk/wikipics/ESP8266.png)
+![ESP8266](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP8266.png)
 
 Step 2:
  To program and interact with the ESP8266 you need a USB to Serial adapter. I'm no expert in this department and I wouldn't necessary suggest getting the adapter I did, but it worked anyway after some tinkering... I purchased the CP2102 adapter which came with some header pin cables. Caution: See step 5 before considering this serial adapter! I have no other suggestions on another adapter however...
