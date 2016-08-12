@@ -77,20 +77,20 @@ init.lua:
 
 sendid.lua:
 `
-    function check_pin(pin)
-        pinValue = gpio.read(pin);
-        id = node.chipid()
-        if pinValue == 1 then
-            conn=net.createConnection(net.TCP, 0);
-            conn:on("receive", function(conn, payload) print(payload) end);
-            conn:connect(65000,'192.168.1.254');
-            conn:send(id);
-            conn:send("\r");
-        else
-        end;
-    end;
-    gpio.mode(3, gpio.INPUT);
-    check_pin(3);
+`    function check_pin(pin)`
+        `pinValue = gpio.read(pin);`
+        `id = node.chipid()`
+        `if pinValue == 1 then`
+            `conn=net.createConnection(net.TCP, 0);`
+            `conn:on("receive", function(conn, payload) print(payload) end);`
+            `conn:connect(65000,'192.168.1.254');`
+            `conn:send(id);`
+            `conn:send("\r");`
+        `else`
+        `end;`
+    `end;`
+    `gpio.mode(3, gpio.INPUT);`
+    `check_pin(3);`
 `
 Couple of things to note here... These are test scripts, as I'm currently proveing this concept... <you fools!=""> . This init.lua waits 3 seconds, then runs the sendid.lua file. In reality, we want the script to be running way more often than that, as the RC car will be running at 20-30MPH down the track. The GPIO pin will be triggered by a magnetic switch which pulls GPIO to low when the car runs over an embedded magnetic field across the start finish line. <thats the="" idea="" anyway=""> . So 3 seconds is no good in reality, but I strongly suggest leaving the 3 seconds there until you have a good working ESP, calling out to the LapTrackerTK server sitting on the same network, then dial it down from there.. !Update! See [ESP8266 Part2]
 
