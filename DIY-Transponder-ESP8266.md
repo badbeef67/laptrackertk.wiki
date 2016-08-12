@@ -204,7 +204,9 @@ http://www.adafruit.com/products/2165
 I cut some PCB board and played around with a layout. The PCB board I have is more breadboard than PCB. To make the connection between the components required either a solder bridge, wires, or some other conductor. I don't have the greatest wire sitting around either, so I opted to layout the components in a way that will allow connections using the leads of the components, either cut and soldered or bent over. Not super clean but will do the trick for now.
 
 ![layout](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Untitled.png)
-
+![ESP1](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture4.jpg)
+![ESP2](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture5.jpg)
+![darkside](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture6.jpg)
 esp1
 esp2
 darkside
