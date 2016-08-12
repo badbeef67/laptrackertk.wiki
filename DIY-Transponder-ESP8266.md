@@ -207,9 +207,6 @@ I cut some PCB board and played around with a layout. The PCB board I have is mo
 ![ESP1](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture4.jpg)
 ![ESP2](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture5.jpg)
 ![darkside](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/Capture6.jpg)
-esp1
-esp2
-darkside
 
 Once everything was in place, I plugged in the connector to the receiver and fired it up. Success! Reading 3.3Volts, no overheating, and no need for any additional batteries. 
 
@@ -220,13 +217,16 @@ The thought crossed my mind to use infra-red instead of the magnet. Some quick r
 
 Believe it or not, there are only three items needed to modify the triggering from the a reed switch to IR. 
  1.Vishay TSOP38238 IR Receiver,
-TSOP38238
+
+![TSOP38238](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/TSOP38238.jpg)
+
  This receiver has 3 legs. 'vcc' 'gnd' 'out'. When the receiver doesn't receive IR it will pass the input voltage to the 'out' pin. The vcc (input voltage), and gnd (ground) are self explanatory. The 'out' (output) pin will be attached to the ESP8266 GPIO0 pin (just like the reed switch). Now when the TSOP38238 doesn't see IR, it passes 3.3volts to GPIO0 and will read as a 'HIGH' value. When the TSOP38238 senses an IR beam, it will switch the output leg to 0 volts. The GPIO0 pin now reads low. This is the same logic as with the previous set-up with the reed switch. No changes are needed to the ESP! ~but I'm such a liar~...
 
 I put some of my perfboard and mounted the TSOP, soldered, and scripted some Cat5 cable of its twisted pair.
-TSOP 
+![TSOP](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/TSOP.jpg)
 
 Here is a horrible picture of the other end. The point being gnd goes to ground, vcc to the 3.3volt linear voltage regulator, and the out to the GPIO0 pin.
+![TSOP-GPIO](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/ESP.jpg)
 TSOP-GPIO 
 TSOP-GPIO
 
