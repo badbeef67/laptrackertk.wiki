@@ -1,3 +1,6 @@
+# ## ESP8266
+
+## Part 1
 The ESP8266 is a Wi-Fi enabled microprocessor that can be had for under $10 from major online retailors (think, really big company that ships in two days)... Ebay has them for as low as $3 each. specificly "ESP8266 Serial Esp-01 WIFI Wireless Transceiver Module Send Receive LWIP AP+STA"
 
 Anyway, LapTrackerTK isn't much good unless you send data to it somehow. Here be the ESP8266 to the rescue.
@@ -59,7 +62,7 @@ Step 8:
 
 LuaLoader allows you to upload files from your PC, to the ESP. Knowing that the ESP will fire off init.lua at boot, we can upload a new init.lua and have it do our bidding. Upload two files with the context below. init.lua and sendid.lua
 
-https://sourceforge.net/projects/laptrackertk/files/ESP8266-LUA/
+github link here
 
 !!Update!!- New files are posted for completed transponder, the files below have been renamed with '3SecDelay'. Be careful which ones you use for your initial setup...
 
@@ -69,7 +72,7 @@ tmr.alarm(0,3000,1,function() dofile('sendid.lua') end)
 
 
 sendid.lua:
-`
+
 function check_pin(pin)
     pinValue = gpio.read(pin);
     id = node.chipid()
@@ -84,7 +87,7 @@ function check_pin(pin)
 end;
 gpio.mode(3, gpio.INPUT);
 check_pin(3);
-`
+
 
 Couple of things to note here... These are test scripts, as I'm currently proveing this concept... <you fools!=""> . This init.lua waits 3 seconds, then runs the sendid.lua file. In reality, we want the script to be running way more often than that, as the RC car will be running at 20-30MPH down the track. The GPIO pin will be triggered by a magnetic switch which pulls GPIO to low when the car runs over an embedded magnetic field across the start finish line. <thats the="" idea="" anyway=""> . So 3 seconds is no good in reality, but I strongly suggest leaving the 3 seconds there until you have a good working ESP, calling out to the LapTrackerTK server sitting on the same network, then dial it down from there.. !Update! See [ESP8266 Part2]
 
@@ -100,8 +103,7 @@ If something goes wrong with the scripts on the ESP, you can interrupt the scrip
 FUTURE:
  In the near future I hope to have my reed switch sensors soldered to a board and ready to be connected to the ESP. For in RC car power I'm not going to get cute and try to step down from the 7.2 volts to 3.3, just going to stick with a couple of AA's for now. There are other options I'm exploring... Once I have the reed sensors connected I'll modify the scripts and update.
 
-ESP8266 Part2
-Part 2
+## ESP8266 Part 2
 
 We left off with a ESP8266 sending its ChipID every 3 seconds to our server with LapTackerTK running. This is great but now we will complete the build of the transponder so the ESP8266 will send that ID when it has sensed that the car has crossed a magnetic strip.
 1.Hardware - I went onto that big online retailer that ships in two days and found some Reed Switches, Soldering Board, and some Magnets. 
@@ -167,8 +169,7 @@ check_pin(3);
 
 https://youtu.be/RX9T6FNG6qg
 
-UPDATE!!! -- [ESP8266 Part3] -- In vehicle power! No additional battery required.
- Enjoy!
+## ESP8266 Part 3
 
 The Proof of Concept is going well! The ESP8266 is now a working transponder, sending its ChipID when the reed switches tripped to LapTrackerTK program over Wi-Fi! Exciting stuff. Up to this point I’ve been powering the ESP with two AA 1.5 volt batteries in parallel. I know you all judged me and in retrospect I'm regretful. So, its time to fix that...
 
@@ -198,7 +199,7 @@ darkside
 
 Once everything was in place, I plugged in the connector to the receiver and fired it up. Success! Reading 3.3Volts, no overheating, and no need for any additional batteries. 
 
-UPDATE!!! -- [ESP8266 Part4 - Infra-red] -- Now with IR Triggering!
+## ESP8266 Part4 - Infra-red
 So far, LapTrackerTK has proven it works. The ESP8266 has proven it works. The reed switch trigger, also, works... However, there is some room for improvement. The reed switch will work fine with a RC Car, that is low to the track surface within about 2-3 inches from the magnet. That doesn't work well with any off-road vehicle, or for that matter, one in the air.
 
 The thought crossed my mind to use infra-red instead of the magnet. Some quick research lead me to adafruit.com and sparkfun.com which great tutorials on how to make IR work with various projects. Reading through these made my head spin a little, I didn't care about IR protocols, and sending data. Enter the IR light barrier.
@@ -281,7 +282,7 @@ https://youtu.be/VN9oBPbAs5Q
 
 Next I plan on building a row of IR LED's to make my barrier larger (across a RC Track). More to come on that.
 
-Parts List - Infra-red
+## Parts List - Infra-red
 Components and general cost:
 
 Transponder
