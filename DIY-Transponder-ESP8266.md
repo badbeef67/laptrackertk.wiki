@@ -119,19 +119,19 @@ I needed a good strong magnet to trigger the reed switch. 6 Neodymium Magnets 1 
 ![Neodymium N48 Magnets](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/n48mag.png)
 
 1.I broke the PCB board with a utility knife and some pliers. Then carefully bent the reed leads to slip into the holes.
-
+![ah-snap](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/board_cut.png)
 
 
 2.Solder the reed switch and extend some wires. I'm not getting cute here, just quick and dirty. One end of the leads should connect to your GND on the ESP8266. The other, to GPIO0. I soldered from the top of the unit to keep the pins usable for flashing etc...
 
-
+![soldered](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reed_soldered.png)
 
 3.Connect the other end of the cables to the ESP8266. Any electrical engineers out there, Avert your eyes, I'm not using any 'pull up resisters'. I'm keeping it simple...
-
+![wiring](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/reed_wiring.png)
 
 
 4.Complete!?... Hold you horses there cowboy.
-
+![complete](https://github.com/badbeef67/laptrackertk/blob/master/wikipics/complete.png)
 
 
 5.The first post was a proof of concept for the ESP8266. The Lua code on the ESP8266 would run every 3 seconds and send the ChipID to the server. Now the code needs to read a GPIO pin and see if its high or low. The pin I set to read is GIPO0, which is usually pulled high. When the reed switch passes over the magnetic field the pin is pulled to ground and is read as low. The init.lua and sendid.lua scripts both need to change in order to make this happen. Here is the new code
