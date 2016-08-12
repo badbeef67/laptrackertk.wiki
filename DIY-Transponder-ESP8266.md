@@ -72,7 +72,7 @@ github link here
 init.lua:
 
 
-    tmr.alarm(0,3000,1,function() dofile('sendid.lua') end)
+`    tmr.alarm(0,3000,1,function() dofile('sendid.lua') end)`
  
 
 sendid.lua:
